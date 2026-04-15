@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LinkedIn Recommendation Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        padding: 20px;
+    }
+    .container {
+        max-width: 800px;
+        margin: auto;
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+        text-align: center;
+    }
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+    input, select, textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        margin-top: 15px;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .btn-primary { background: #007bff; color: white; }
+    .btn-copy { background: #28a745; color: white; }
+    .output {
+        margin-top: 20px;
+        padding: 15px;
+        background: #eef5ff;
+        border-radius: 8px;
+        white-space: pre-wrap;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>LinkedIn Recommendation Generator (By Virendra N)</h2>
+
+    <label>Student Name</label>
+    <input type="text" id="name" placeholder="Enter full name">
+
+    <label>Program</label>
+    <select id="program">
+        <option value="MBA">MBA</option>
+        <option value="MSc">MSc</option>
+        <option value="BBA">BBA</option>
+        <option value="MPharma">MPharma</option>
+    </select>
+
+    <label>Gender</label>
+    <select id="gender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
+
+    <label>Reason for Recommendation</label>
+    <textarea id="reason" rows="4" placeholder="e.g., leadership, consistency, project excellence..."></textarea>
+
+    <button class="btn-primary" onclick="generateRecommendation()">Generate Recommendation</button>
+    <button class="btn-copy" onclick="copyText()">Copy to Clipboard</button>
+
+    <div class="output" id="output"></div>
+</div>
+
+<script>
+function generateRecommendation() {
+    const name = document.getElementById("name").value.trim();
+    const program = document.getElementById("program").value;
+    const gender = document.getElementById("gender").value;
+    const reason = document.getElementById("reason").value.trim();
+
+    if (!name || !reason) {
+        alert("Please fill all required fields.");
+        return;
+    }
+
+    let pronoun = (gender === "male") ? "he" : "she";
+    let possessive = (gender === "male") ? "his" : "her";
+
+    let text = "";
+
+    text += name + " has been one of the most promising " + program + " students I have had the opportunity to work with at MIT WPU.\n\n";
+
+    text += pronoun.charAt(0).toUpperCase() + pronoun.slice(1) + " consistently demonstrated strong commitment towards " + reason + ". ";
+
+    text += pronoun + " approaches responsibilities with clarity, discipline, and a solution-oriented mindset. ";
+
+    text += "What stands out the most is " + possessive + " ability to take initiative and deliver results under pressure.\n\n";
+
+    text += "Beyond academics, " + pronoun + " brings a positive attitude and collaborates effectively with peers. ";
+
+    text += possessive.charAt(0).toUpperCase() + possessive.slice(1) + " willingness to learn and improve continuously makes " + pronoun + " a valuable addition to any team.\n\n";
+
+    text += "I strongly recommend " + pronoun + " for future professional opportunities and am confident that " + pronoun + " will continue to excel.";
+
+    document.getElementById("output").innerText = text;
+}
+
+function copyText() {
+    const text = document.getElementById("output").innerText;
+    if (!text) {
+        alert("Generate recommendation first.");
+        return;
+    }
+    navigator.clipboard.writeText(text);
+    alert("Copied to clipboard!");
+}
+</script>
+
+</body>
+</html>
